@@ -17,8 +17,8 @@ import (
 )
 
 const FrontMatterTemplate = `---
-date: '{{.CTime}}'
-updated_at: '{{.MTime}}'
+createdDate: '{{.CTime}}'
+modifiedDate: '{{.MTime}}'
 title: "{{trim .Title}}"
 {{- if .TagList }}
 tags: [ {{ .TagList }} ]
