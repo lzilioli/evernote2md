@@ -202,8 +202,6 @@ func (c *Converter) addFrontMatter(note *enex.Note, md *markdown.Note) {
 // Helper function to escape double quotes
 func escapeDoubleQuotes(text string) string {
 	text = strings.Replace(text, `"`, `\"`, -1)
-	text = strings.Replace(text, `[`, `\[`, -1)
-	text = strings.Replace(text, `]`, `\]`, -1)
 	return text
 }
 
