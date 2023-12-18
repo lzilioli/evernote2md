@@ -19,7 +19,7 @@ import (
 const FrontMatterTemplate = `---
 date: '{{.CTime}}'
 updated_at: '{{.MTime}}'
-title: {{ trim .Title }}
+title: "{{trim .Title}}"
 {{- if .TagList }}
 tags: [ {{ .TagList }} ]
 {{- end -}}
@@ -40,7 +40,6 @@ altitude: {{ .Altitude -}}
 source: {{ trim .Source -}}
 {{- end }}
 {{- end }}
-
 ---
 
 `
@@ -177,13 +176,16 @@ func (c *Converter) addFrontMatter(note *enex.Note, md *markdown.Note) {
 	}{
 		md.CTime.Format(dateFrontMatterFormat),
 		md.MTime.Format(dateFrontMatterFormat),
-		note.Title,
+		escapeDoubleQuotes(strings.TrimSpace(note.Title)),
 		note.Attributes,
 		c.tagList(note, "'{{tag}}'", ", ", false),
 	}
 	tmpl, err := template.New("frontMatter").Funcs(template.FuncMap{
 		"trim": func(text string) string {
 			return strings.TrimSpace(text)
+		},
+		"escapeDoubleQuotes": func(text string) string { // Define the function in the FuncMap
+			return escapeDoubleQuotes(text)
 		},
 	}).Parse(c.FrontMatterTemplate)
 	if err != nil {
@@ -195,6 +197,14 @@ func (c *Converter) addFrontMatter(note *enex.Note, md *markdown.Note) {
 		panic(err)
 	}
 	md.Content = append(b.Bytes(), md.Content...)
+}
+
+// Helper function to escape double quotes
+func escapeDoubleQuotes(text string) string {
+	text = strings.Replace(text, `"`, `\"`, -1)
+	text = strings.Replace(text, `[`, `\[`, -1)
+	text = strings.Replace(text, `]`, `\]`, -1)
+	return text
 }
 
 const evernoteDateFormat = "20060102T150405Z"
