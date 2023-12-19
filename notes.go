@@ -43,6 +43,7 @@ func (d *noteFilesDir) SaveNote(title string, md *markdown.Note) error {
 	}
 
 	log.Printf("[DEBUG] Saving file %s/%s", path, title)
+	log.Printf(title, path)
 	if err := file.Save(path, title, bytes.NewReader(md.Content)); err != nil {
 		return fmt.Errorf("save file %s: %w", path+"/"+title, err)
 	}
@@ -72,6 +73,7 @@ func (d *noteFilesDir) Path() string {
 // uniqueName returns a unique note name
 func (d *noteFilesDir) uniqueName(title string) string {
 	name := file.BaseName(title)
+	name = strings.Replace(name, "_", " ", -1)
 	index := strings.ToLower(name)
 
 	if k, exist := d.names[index]; exist {
