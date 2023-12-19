@@ -16,10 +16,10 @@ import (
 	"github.com/wormi4ok/evernote2md/encoding/markdown"
 )
 
+// title: "{{trim .Title}}"
 const FrontMatterTemplate = `---
 createdDate: '{{.CTime}}'
 modifiedDate: '{{.MTime}}'
-title: "{{trim .Title}}"
 {{- if .TagList }}
 tags: [ {{ .TagList }} ]
 {{- end -}}
@@ -129,8 +129,32 @@ func (c *Converter) prependTitle(note *enex.Note, md *markdown.Note) {
 		return
 	}
 
-	md.Content = append([]byte(fmt.Sprintf("# %s\n\n", note.Title)), md.Content...)
+	// Construct the title as it would appear in an H1 heading in Markdown
+	titleAsH1 := fmt.Sprintf("# %s\n\n", note.Title)
+
+	// Convert md.Content to a string for comparison
+	contentStr := strings.TrimSpace(string(md.Content))
+
+	// Check if the title formatted as an H1 is already in md.Content
+	if !strings.Contains(contentStr, note.Title) {
+		// fmt.Println("no fuck")
+		// If the title as an H1 is not found in the content, prepend it
+		md.Content = append([]byte(titleAsH1), md.Content...)
+	} else {
+		// Check if the content matches the title exactly
+		if strings.HasPrefix(fmt.Sprintf("%s\n", contentStr), fmt.Sprintf("%s\n", note.Title)) {
+			fmt.Println("Note title:", note.Title)
+			fmt.Println("Current md.Content as a string:", contentStr)
+			// If the content matches the title exactly, prepend it with the title as an H1
+			md.Content = append([]byte("# "), contentStr...)
+		} else {
+			// If the content does not match the title exactly, do nothing
+			// fmt.Println("Content does not match the title exactly. No changes made.")
+		}
+	}
+	// If the title as an H1 is found, do nothing
 }
+
 
 func (c *Converter) toMarkdown(note *enex.Note, md *markdown.Note) {
 	if c.err != nil {
