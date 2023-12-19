@@ -41,7 +41,6 @@ source: {{ trim .Source -}}
 {{- end }}
 {{- end }}
 ---
-
 `
 
 // Converter holds configuration options to control conversion
