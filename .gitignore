@@ -1,5 +1,6 @@
 evernote2md*
 notes/
+.DS_Store
 .claude/*local*
 .claude/*.lock
 .claude/worktrees
