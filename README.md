@@ -8,10 +8,11 @@ I used `evernote2md` to migrate my notes from Evernote into my Obsidian vault ar
 
 **Branch:** `lzilioli-tweaks` (forked from upstream `master` at commit `2fd3e572`, December 2023).
 
-### The tweaks (6 commits on top of upstream)
+### The tweaks (7 commits on top of upstream)
 
 | Commit | Change | Why |
 |---|---|---|
+| `16ffd3b` | cleaner title handling in `prependTitle` + `uniqueName` | Strip newlines and a leading hyphen from titles before constructing the H1 heading and the on-disk filename. Improved detection of "title already an H1 in content" so we don't re-prepend it. |
 | `bd160eb` | escape title with quotes | Notes whose title contains `"` or `[]` broke the YAML frontmatter; added an `escapeDoubleQuotes()` helper. |
 | `8eeec7c` | rename `created`/`updated_at` → `createdDate`/`modifiedDate` | Match my Obsidian vault's frontmatter convention exactly so notes don't need any post-processing on import. |
 | `02d7d48` | fix title escape | Stop escaping `[` and `]` in titles — they were rendering as literal `\[` `\]`. |
