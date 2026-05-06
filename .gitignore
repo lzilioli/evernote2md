@@ -1,2 +1,5 @@
 evernote2md*
 notes/
+.claude/*local*
+.claude/*.lock
+.claude/worktrees
