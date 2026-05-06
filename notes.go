@@ -74,6 +74,9 @@ func (d *noteFilesDir) Path() string {
 func (d *noteFilesDir) uniqueName(title string) string {
 	name := file.BaseName(title)
 	name = strings.Replace(name, "_", " ", -1)
+	name = strings.Replace(name, "\n", "", -1)
+	// Strip the hyphen from the beginning if it exists
+	name = strings.TrimPrefix(name, "-")
 	index := strings.ToLower(name)
 
 	if k, exist := d.names[index]; exist {

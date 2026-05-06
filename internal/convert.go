@@ -129,25 +129,44 @@ func (c *Converter) prependTitle(note *enex.Note, md *markdown.Note) {
 		return
 	}
 
+	cleanTitle := note.Title
+	cleanTitle = strings.Replace(cleanTitle, "_", " ", -1)
+	cleanTitle = strings.Replace(cleanTitle, "\n", "", -1)
+	// Strip the hyphen from the beginning if it exists
+	cleanTitle = strings.TrimPrefix(cleanTitle, "-")
+	cleanTitle = strings.TrimSpace(cleanTitle)
+
 	// Construct the title as it would appear in an H1 heading in Markdown
-	titleAsH1 := fmt.Sprintf("# %s\n\n", note.Title)
+	titleAsH1 := fmt.Sprintf("# %s\n\n", cleanTitle)
 
 	// Convert md.Content to a string for comparison
-	contentStr := strings.TrimSpace(string(md.Content))
+	contentStr := strings.TrimSpace(string(md.Content))+"\n"
+
+	// TODO check for Untitled in name, and derive from content instead
+	fmt.Println("Note title:", cleanTitle)
+	if len(contentStr) > 100 {
+		fmt.Println("Current md.Content as a string:", contentStr[:100])
+	} else {
+		fmt.Println("Current md.Content as a string:", contentStr)
+	}
 
 	// Check if the title formatted as an H1 is already in md.Content
-	if !strings.Contains(contentStr, note.Title) {
-		// fmt.Println("no fuck")
+	if (strings.Contains(contentStr, titleAsH1)) {
+		fmt.Println("title as header already extant, doing nothing")
+		md.Content = []byte(contentStr)
+	} else if !strings.Contains(contentStr, cleanTitle) {
+		fmt.Println("title not a substring")
 		// If the title as an H1 is not found in the content, prepend it
-		md.Content = append([]byte(titleAsH1), md.Content...)
+		md.Content = append([]byte(titleAsH1), contentStr...)
 	} else {
 		// Check if the content matches the title exactly
-		if strings.HasPrefix(fmt.Sprintf("%s\n", contentStr), fmt.Sprintf("%s\n", note.Title)) {
-			fmt.Println("Note title:", note.Title)
-			fmt.Println("Current md.Content as a string:", contentStr)
-			// If the content matches the title exactly, prepend it with the title as an H1
+		if strings.HasPrefix(contentStr, cleanTitle+"\n") {
+			fmt.Println("content starts with title (with newline)")
+			// If the content matches the title exactly, make it an h1
 			md.Content = append([]byte("# "), contentStr...)
 		} else {
+			fmt.Println("appending title cuz nothing else was true")
+			md.Content = append([]byte(titleAsH1), contentStr...)
 			// If the content does not match the title exactly, do nothing
 			// fmt.Println("Content does not match the title exactly. No changes made.")
 		}
