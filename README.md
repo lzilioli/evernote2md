@@ -1,3 +1,32 @@
+# 📦 Archived fork — lzilioli/evernote2md
+
+> **Note:** This is an archived personal fork of [wormi4ok/evernote2md](https://github.com/wormi4ok/evernote2md). The customizations on the `lzilioli-tweaks` branch were never proposed upstream because they're tailored to my personal Obsidian vault conventions, not general improvements. The fork is preserved here as a backup snapshot of the modified version that produced my Evernote → Obsidian import.
+
+## Why this fork exists
+
+I used `evernote2md` to migrate my notes from Evernote into my Obsidian vault around 2023. Out of the box the tool produced markdown that didn't match my vault's conventions, so I made a handful of targeted edits to make the output drop straight into my vault without post-processing.
+
+**Branch:** `lzilioli-tweaks` (forked from upstream `master` at commit `2fd3e572`, December 2023).
+
+### The tweaks (6 commits on top of upstream)
+
+| Commit | Change | Why |
+|---|---|---|
+| `bd160eb` | escape title with quotes | Notes whose title contains `"` or `[]` broke the YAML frontmatter; added an `escapeDoubleQuotes()` helper. |
+| `8eeec7c` | rename `created`/`updated_at` → `createdDate`/`modifiedDate` | Match my Obsidian vault's frontmatter convention exactly so notes don't need any post-processing on import. |
+| `02d7d48` | fix title escape | Stop escaping `[` and `]` in titles — they were rendering as literal `\[` `\]`. |
+| `388ccdf` | drop underscores in final file name | Replace `_` with space in the final filename so notes look natural in the Obsidian file tree. |
+| `afd626c` | remove extra space | Trivial whitespace cleanup. |
+| `fc35e62` | smarter title prepending for the comedy notebook | Skip prepending `# Title` when the note already starts with the title text. |
+
+## When and why archived
+
+**Archived: 2026-05-06.**
+
+The migration is done — I'm no longer doing fresh Evernote → Markdown imports, so I don't need to maintain this fork. Archiving it freezes the snapshot, marks it read-only on GitHub, and keeps it out of my active project rotation. The branch is preserved indefinitely; if I ever need to do another import I can unarchive, rebase on upstream, and run again.
+
+---
+
 # Evernote to Markdown converter
 
 [![Build Status](https://github.com/wormi4ok/evernote2md/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/wormi4ok/evernote2md/actions/workflows/ci.yml)
